@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+/**
+ * @title TreeToken
+ * @dev Environmental-focused token on Base. 
+ * Initial supply: 10,000,000,000 TREE (symbolizing a tree for every person).
+ */
+contract TreeToken is ERC20, ERC20Burnable, Ownable {
+    
+    // Address for a reforestation wallet or DAO treasury
+    address public plantingFund;
+
+    constructor(address initialOwner, address _plantingFund) 
+        ERC20("Tree", "TREE") 
+        Ownable(initialOwner) 
+    {
+        plantingFund = _plantingFund;
+        // Mint 10 Billion tokens to the deployer
+        _mint(initialOwner, 10000000000 * 10**decimals());
+    }
+
+    /**
+     * @dev Updates the reforestation fund address.
+     */
+    function setPlantingFund(address _newFund) external onlyOwner {
+        plantingFund = _newFund;
+    }
+
+    /**
+     * @dev Minting function for ecological milestones/rewards.
+     */
+    function mint(address to, uint256 amount) public onlyOwner {
+        _mint(to, amount);
+    }
+}
